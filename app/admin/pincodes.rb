@@ -5,7 +5,7 @@ ActiveAdmin.register Pincode do
   #
   # Uncomment all parameters which should be permitted for assignment
   #
-  # permit_params :city, :pincode
+  permit_params :city, :pincode
   #
   # or
   #
