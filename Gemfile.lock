@@ -468,6 +468,7 @@ DEPENDENCIES
   jbuilder
   kamal
   mysql2 (~> 0.5)
+  nokogiri
   propshaft
   puma (>= 5.0)
   rails (~> 8.0.4)
