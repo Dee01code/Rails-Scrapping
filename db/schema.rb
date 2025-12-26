@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_26_113553) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_26_215540) do
   create_table "active_admin_comments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "namespace"
     t.text "body"
@@ -50,6 +50,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_26_113553) do
     t.decimal "discount_pct", precision: 10
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["asin_id", "pincode_id"], name: "index_asin_pincode_metrics_on_asin_id_and_pincode_id", unique: true
     t.index ["asin_id"], name: "index_asin_pincode_metrics_on_asin_id"
     t.index ["pincode_id"], name: "index_asin_pincode_metrics_on_pincode_id"
   end
@@ -65,6 +66,14 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_26_113553) do
     t.float "conv_proxy"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "title_length"
+    t.integer "bullets_count"
+    t.integer "images_count"
+    t.boolean "has_video"
+    t.boolean "has_a_plus"
+    t.integer "qna_count"
+    t.string "seller_name"
+    t.index ["asin"], name: "index_asins_on_asin", unique: true
   end
 
   create_table "pincodes", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -72,6 +81,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_26_113553) do
     t.string "pincode"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["pincode"], name: "index_pincodes_on_pincode", unique: true
   end
 
   add_foreign_key "asin_pincode_metrics", "asins"

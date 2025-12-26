@@ -24,12 +24,12 @@ module Scrapers
     def scrape_for_pincode(pincode)
       html = Scrapers::Fetcher.call(
         asin: @asin.asin,
-        pincode: pincode.code
+        pincode: pincode.pincode
       )
 
       unless html
         Rails.logger.warn(
-          "[Orchestrator] Fetch failed asin=#{@asin.asin} pincode=#{pincode.code}"
+          "[Orchestrator] Fetch failed asin=#{@asin.asin} pincode=#{pincode.pincode}"
         )
         return
       end
@@ -38,16 +38,16 @@ module Scrapers
 
       Scrapers::Persister.call(
         asin: @asin.asin,
-        pincode: pincode.code,
+        pincode: pincode.pincode,
         data: parsed
       )
 
       Rails.logger.info(
-        "[Orchestrator] Success asin=#{@asin.asin} pincode=#{pincode.code}"
+        "[Orchestrator] Success asin=#{@asin.asin} pincode=#{pincode.pincode}"
       )
     rescue StandardError => e
       Rails.logger.error(
-        "[Orchestrator] Error asin=#{@asin.asin} pincode=#{pincode.code} #{e.message}"
+        "[Orchestrator] Error asin=#{@asin.asin} pincode=#{pincode.pincode} #{e.message}"
       )
     end
   end
