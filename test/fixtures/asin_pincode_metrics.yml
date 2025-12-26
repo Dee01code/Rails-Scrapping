@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  asin: one
+  pincode: one
+  is_prime: false
+  promise_text: MyString
+  promise_days: 1
+  fulfillment_type: MyString
+  buy_box_seller_name: MyString
+  price_inr: 9.99
+  mrp_inr: 9.99
+  discount_pct: 9.99
+
+two:
+  asin: two
+  pincode: two
+  is_prime: false
+  promise_text: MyString
+  promise_days: 1
+  fulfillment_type: MyString
+  buy_box_seller_name: MyString
+  price_inr: 9.99
+  mrp_inr: 9.99
+  discount_pct: 9.99

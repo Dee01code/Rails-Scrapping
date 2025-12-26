@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  asin: MyString
+  brand: MyString
+  category: MyString
+  title: MyText
+  rating_avg: 1.5
+  rating_count_lifetime: 1
+  content_quality_score: 1
+  conv_proxy: 1.5
+
+two:
+  asin: MyString
+  brand: MyString
+  category: MyString
+  title: MyText
+  rating_avg: 1.5
+  rating_count_lifetime: 1
+  content_quality_score: 1
+  conv_proxy: 1.5
