@@ -31,16 +31,19 @@ module Scrapers
       Rails.logger.warn(
         "[Fetcher] Non-200 response asin=#{@asin} pincode=#{@pincode} status=#{response.status}"
       )
+      WarningsLogger.fetch_failed(asin: @asin, pincode: @pincode, reason: "HTTP #{response.status}")
       nil
     rescue Faraday::TimeoutError, Faraday::ConnectionFailed => e
       Rails.logger.error(
         "[Fetcher] Network error asin=#{@asin} pincode=#{@pincode} #{e.class}"
       )
+      WarningsLogger.fetch_failed(asin: @asin, pincode: @pincode, reason: e.class.name)
       nil
     rescue StandardError => e
       Rails.logger.error(
         "[Fetcher] Unexpected error asin=#{@asin} pincode=#{@pincode} #{e.message}"
       )
+      WarningsLogger.fetch_failed(asin: @asin, pincode: @pincode, reason: e.message)
       nil
     end
 
