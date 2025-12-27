@@ -3,6 +3,13 @@ ActiveAdmin.register Pincode do
 
   menu priority: 4, label: "🗺️ Pincodes"
 
+  # Optimize queries - prevent N+1
+  controller do
+    def scoped_collection
+      super.includes(:asin_pincode_metrics)
+    end
+  end
+
   # Filters
   filter :city
   filter :pincode

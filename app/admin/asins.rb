@@ -3,6 +3,13 @@ ActiveAdmin.register Asin do
                 :content_quality_score, :conv_proxy, :title_length, :bullets_count, 
                 :images_count, :has_video, :has_a_plus, :qna_count, :seller_name
 
+  # Optimize queries - prevent N+1
+  controller do
+    def scoped_collection
+      super.includes(:asin_pincode_metrics)
+    end
+  end
+
   # Filters
   filter :asin
   filter :brand

@@ -1,6 +1,17 @@
 ActiveAdmin.register AsinPincodeMetric do
   menu priority: 5, label: "📊 Metrics"
 
+  # Optimize queries - prevent N+1
+  config.sort_order = 'updated_at_desc'
+  
+  scope :all, default: true
+  
+  controller do
+    def scoped_collection
+      super.includes(:asin, :pincode)
+    end
+  end
+
   # Filters
   filter :asin, collection: -> { Asin.order(:asin).pluck(:asin, :id) }
   filter :pincode, collection: -> { Pincode.order(:city).pluck(:city, :id) }
